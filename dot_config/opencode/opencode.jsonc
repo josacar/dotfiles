@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "bifrost/opencode-go-openai/deepseek-v4-flash",
+  "model": "bifrost/opencode-go/deepseek-v4.1-flash",
   "provider": {
     "bifrost": {
       "npm": "@ai-sdk/openai-compatible",
@@ -9,276 +9,1140 @@
         "apiKey": "dummy"
       },
       "models": {
-        "opencode-go-openai/grok-4.5": {
-          "name": "Grok 4.5",
-          "family": "grok",
+        "opencode-go/beam-contributor": {
+          "name": "Beam Contributor",
+          "family": "beam",
           "status": "active",
           "reasoning": true,
-          "cost": { "input": 2, "output": 6, "cache_read": 0.3 },
-          "limit": { "context": 500000, "output": 500000 },
-          "modalities": { "input": ["text", "image"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.0,
+            "output": 0.0
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/glm-5.3": {
+        "opencode-go/claude-haiku-5-5": {
+          "name": "Claude Haiku 5.5",
+          "family": "claude-haiku",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.1,
+            "output": 0.5,
+            "cache_read": 0.01
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-go/deepseek-v4-pro": {
+          "name": "DeepSeek V4 Pro",
+          "family": "deepseek-pro",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.66,
+            "output": 1.98,
+            "cache_read": 0.022
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 384000
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-go/deepseek-v4.1-flash": {
+          "name": "DeepSeek V4.1 Flash 1017",
+          "family": "deepseek-flash",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "cache_read": 0.003
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 384000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-go/gemini-4-argon": {
+          "name": "Gemini 4 Argon",
+          "family": "gemini",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 4.0,
+            "output": 20.0,
+            "cache_read": 0.2
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-go/glm-5.3": {
           "name": "GLM-5.3",
           "family": "glm",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 1.4, "output": 4.4, "cache_read": 0.26 },
-          "limit": { "context": 202752, "output": 32768 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 1.4,
+            "output": 4.4,
+            "cache_read": 0.26
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/glm-5.3-flash": {
+        "opencode-go/glm-5.3-flash": {
           "name": "GLM-5.3-Flash",
+          "family": "glm-flash",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.5,
+            "cache_read": 0.03
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-go/glm-5.4": {
+          "name": "GLM-5.4",
           "family": "glm",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 0.15, "output": 0.5, "cache_read": 0.03 },
-          "limit": { "context": 1000000, "output": 131072 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 1.4,
+            "output": 4.4,
+            "cache_read": 0.26
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/glm-5.2": {
-          "name": "GLM-5.2",
-          "family": "glm",
+        "opencode-go/gpt-5.6-luna": {
+          "name": "GPT-5.6 Luna",
+          "family": "gpt-luna",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 1.4, "output": 4.4, "cache_read": 0.26 },
-          "limit": { "context": 202752, "output": 32768 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.2,
+            "output": 1.2,
+            "cache_read": 0.02
+          },
+          "limit": {
+            "context": 1050000,
+            "output": 128000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/glm-5.1": {
-          "name": "GLM-5.1",
-          "family": "glm",
+        "opencode-go/gpt-6-luna": {
+          "name": "GPT-6 Luna",
+          "family": "gpt-luna",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 1.4, "output": 4.4, "cache_read": 0.26 },
-          "limit": { "context": 202752, "output": 32768 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.1,
+            "output": 0.5,
+            "cache_read": 0.01
+          },
+          "limit": {
+            "context": 1050000,
+            "output": 128000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/glm-5": {
-          "name": "GLM-5",
-          "family": "glm",
+        "opencode-go/grok-4.7": {
+          "name": "Grok 4.7",
+          "family": "grok",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 1, "output": 3.2, "cache_read": 0.2 },
-          "limit": { "context": 202752, "output": 32768 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 2.0,
+            "output": 6.0,
+            "cache_read": 0.5
+          },
+          "limit": {
+            "context": 500000,
+            "output": 500000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/kimi-k2.5": {
-          "name": "Kimi K2.5",
-          "family": "kimi",
+        "opencode-go/hy3": {
+          "name": "Hy3",
+          "family": "hy",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 0.6, "output": 3, "cache_read": 0.1 },
-          "limit": { "context": 262144, "output": 65536 },
-          "modalities": { "input": ["text", "image"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.14,
+            "output": 0.58,
+            "cache_read": 0.035
+          },
+          "limit": {
+            "context": 256000,
+            "output": 128000
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/kimi-k2.6": {
-          "name": "Kimi K2.6",
-          "family": "kimi",
+        "opencode-go/hy4": {
+          "name": "Hy4",
+          "family": "hy",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 0.95, "output": 4, "cache_read": 0.16 },
-          "limit": { "context": 262144, "output": 65536 },
-          "modalities": { "input": ["text", "image", "video"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.834,
+            "output": 2.501,
+            "cache_read": 0.042
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/kimi-k2.7-code": {
-          "name": "Kimi K2.7 Code",
-          "family": "kimi",
+        "opencode-go/hy4-flash": {
+          "name": "Hy4 flash",
+          "family": "hy-flash",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 0.95, "output": 4, "cache_read": 0.19 },
-          "limit": { "context": 262144, "output": 65536 },
-          "modalities": { "input": ["text", "image"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.07,
+            "output": 0.281,
+            "cache_read": 0.003
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/kimi-k3": {
+        "opencode-go/hy4-preview": {
+          "name": "Hy4 preview",
+          "family": "hy",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.834,
+            "output": 2.501,
+            "cache_read": 0.042
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-go/iceman-contributor-free": {
+          "name": "Iceman Contributor Free",
+          "family": "iceman",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.0,
+            "output": 0.0
+          },
+          "limit": {
+            "context": 262144,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-go/kimi-k3": {
           "name": "Kimi K3",
           "family": "kimi",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 3, "output": 15, "cache_read": 0.3 },
-          "limit": { "context": 1048576, "output": 131072 },
-          "modalities": { "input": ["text", "image", "video"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 3.0,
+            "output": 15.0,
+            "cache_read": 0.3
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 1048576
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/longcat-2.0": {
-          "name": "LongCat-2.0",
+        "opencode-go/kimi-k3.1-pro": {
+          "name": "Kimi K3.1 Pro",
+          "family": "kimi-pro",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 2.0,
+            "output": 10.0,
+            "cache_read": 0.2
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 1048576
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-go/longcat-2.5": {
+          "name": "LongCat-2.5",
           "family": "longcat",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 0.3, "output": 1.2, "cache_read": 0.006 },
-          "limit": { "context": 1000000, "output": 131072 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cache_read": 0.006
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 262144
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/deepseek-v4-pro": {
-          "name": "DeepSeek V4 Pro",
-          "family": "deepseek",
+        "opencode-go/mimo-v2.6-flash": {
+          "name": "MiMo-V2.6-Flash",
+          "family": "mimo-flash",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 1.32, "output": 3.96, "cache_read": 0.044 },
-          "limit": { "context": 1000000, "output": 384000 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.14,
+            "output": 0.28,
+            "cache_read": 0.0028
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/deepseek-v4-flash": {
-          "name": "DeepSeek V4 Flash",
-          "family": "deepseek",
+        "opencode-go/mimo-v2.6-pro": {
+          "name": "MiMo-V2.6-Pro",
+          "family": "mimo-pro",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 0.44, "output": 1.32, "cache_read": 0.014 },
-          "limit": { "context": 1000000, "output": 384000 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.435,
+            "output": 0.87,
+            "cache_read": 0.003625
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/deepseek-v4-flash-vision-exp": {
-          "name": "DeepSeek V4 Flash Vision Exp",
-          "family": "deepseek",
+        "opencode-go/minimax-m3": {
+          "name": "MiniMax-M3",
+          "family": "minimax-m",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 0.44, "output": 1.32, "cache_read": 0.014 },
-          "limit": { "context": 1000000, "output": 384000 },
-          "modalities": { "input": ["text", "image"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cache_read": 0.06
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/mimo-v2.5": {
-          "name": "MiMo V2.5",
-          "family": "mimo-v2.5",
+        "opencode-go/minimax-m3.1-flash": {
+          "name": "MiniMax M3.1 Flash",
+          "family": "minimax-m-flash",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 0.14, "output": 0.28, "cache_read": 0.0028 },
-          "limit": { "context": 1000000, "output": 128000 },
-          "modalities": { "input": ["text", "image"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "cache_read": 0.015
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 524288
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/mimo-v2.5-pro": {
-          "name": "MiMo V2.5 Pro",
-          "family": "mimo-v2.5-pro",
+        "opencode-go/minimax-m4": {
+          "name": "MiniMax M4",
+          "family": "minimax-m",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 0.435, "output": 0.87, "cache_read": 0.003625 },
-          "limit": { "context": 1048576, "output": 128000 },
-          "modalities": { "input": ["text", "image"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.8,
+            "output": 3.1,
+            "cache_read": 0.05
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 262144
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/mimo-v2-pro": {
-          "name": "MiMo V2 Pro",
-          "family": "mimo-v2-pro",
+        "opencode-go/muse-spark-1.2-contributor": {
+          "name": "Muse Spark 1.2 Contributor",
+          "family": "muse-spark",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 1, "output": 3, "cache_read": 0.2 },
-          "limit": { "context": 1048576, "output": 128000 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.1,
+            "output": 0.2,
+            "cache_read": 0.002
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/mimo-v2-omni": {
-          "name": "MiMo V2 Omni",
-          "family": "mimo-v2-omni",
+        "opencode-go/muse-spark-1.3-contributor": {
+          "name": "Muse Spark 1.3 Contributor",
+          "family": "muse-spark",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 0.4, "output": 2, "cache_read": 0.08 },
-          "limit": { "context": 262144, "output": 128000 },
-          "modalities": { "input": ["text", "image", "audio", "pdf"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.1,
+            "output": 0.2,
+            "cache_read": 0.002
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/hy3-preview": {
-          "name": "HY3 Preview",
-          "family": "hy3",
+        "opencode-go/qwen3.7-plus": {
+          "name": "Qwen3.7 Plus",
+          "family": "qwen-plus",
           "status": "active",
           "reasoning": true,
-          "cost": { "input": 0.1, "output": 0.3, "cache_read": 0.03 },
-          "limit": { "context": 262144, "output": 262144 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.4,
+            "output": 1.6,
+            "cache_read": 0.04
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/hy3": {
-          "name": "HY3",
-          "family": "hy3",
+        "opencode-go/qwen3.8-flash": {
+          "name": "Qwen3.8 Flash",
+          "family": "qwen-flash",
           "status": "active",
           "reasoning": true,
-          "cost": { "input": 0.14, "output": 0.58, "cache_read": 0.035 },
-          "limit": { "context": 262144, "output": 262144 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.47,
+            "cache_read": 0.016
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/hy4-preview": {
-          "name": "HY4 Preview",
-          "family": "hy4",
+        "opencode-go/qwen3.8-max": {
+          "name": "Qwen3.8 Max",
+          "family": "qwen-max",
           "status": "active",
           "reasoning": true,
-          "cost": { "input": 0.834, "output": 2.501, "cache_read": 0.042 },
-          "limit": { "context": 1024000, "output": 64000 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 2.0,
+            "output": 6.0,
+            "cache_read": 0.25
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-openai/omen-alpha": {
-          "name": "Omen Alpha",
-          "family": "omen",
+        "opencode-go/qwen4-max": {
+          "name": "Qwen4 Max",
+          "family": "qwen-max",
           "status": "active",
           "reasoning": true,
-          "cost": { "input": 0.2, "output": 0.66, "cache_read": 0.04 },
-          "limit": { "context": 500000, "output": 128000 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 1.5,
+            "output": 4.5,
+            "cache_read": 0.075
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 262144
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-free/deepseek-v4-flash-free": {
-          "name": "DeepSeek V4 Flash - Free",
-          "family": "deepseek",
+        "opencode-go/step-5": {
+          "name": "Step 5",
+          "family": "step",
           "status": "active",
-          "cost": { "input": 0, "output": 0, "cache_read": 0 },
-          "limit": { "context": 1000000, "output": 16384 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 1.0,
+            "output": 2.7,
+            "cache_read": 0.1
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-free/mimo-v2.5-free": {
-          "name": "MiMo-V2.5 Free",
-          "family": "mimo-v2.5",
+        "opencode-go/subq-savant-1.4-free": {
+          "name": "SubQ Savant 1.4 Free",
+          "family": "subq-savant",
           "status": "active",
-          "cost": { "input": 0, "output": 0, "cache_read": 0 },
-          "limit": { "context": 1000000, "output": 16384 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.0,
+            "output": 0.0
+          },
+          "limit": {
+            "context": 4194304,
+            "output": 4194304
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "opencode-go-free/nemotron-3-ultra-free": {
-          "name": "Nemotron 3 Ultra Free",
-          "family": "nemotron-3-ultra",
-          "status": "active",
-          "cost": { "input": 0, "output": 0, "cache_read": 0 },
-          "limit": { "context": 1000000, "output": 16384 },
-          "modalities": { "input": ["text"], "output": ["text"] }
-        },
-        "opencode-go-free/nemotron-3.5-lightning-free": {
-          "name": "Nemotron 3.5 Lightning Free",
-          "family": "nemotron-3.5-lightning",
-          "status": "active",
-          "cost": { "input": 0, "output": 0, "cache_read": 0 },
-          "limit": { "context": 1000000, "output": 16384 },
-          "modalities": { "input": ["text"], "output": ["text"] }
-        },
-        "opencode-go-free/laguna-s-2.1-free": {
-          "name": "Laguna S 2.1 Free",
-          "family": "laguna-s-2.1",
-          "status": "active",
-          "cost": { "input": 0, "output": 0, "cache_read": 0 },
-          "limit": { "context": 1000000, "output": 16384 },
-          "modalities": { "input": ["text"], "output": ["text"] }
-        },
-        "opencode-go-free/hy3-free": {
-          "name": "Hy3 Free",
-          "family": "hy3",
-          "status": "active",
-          "cost": { "input": 0, "output": 0, "cache_read": 0 },
-          "limit": { "context": 1000000, "output": 16384 },
-          "modalities": { "input": ["text"], "output": ["text"] }
-        },
-        "opencode-go-free/big-pickle": {
+        "opencode-zen/big-pickle": {
           "name": "Big Pickle",
           "family": "big-pickle",
           "status": "active",
-          "cost": { "input": 0, "output": 0, "cache_read": 0 },
-          "limit": { "context": 1000000, "output": 16384 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.0,
+            "output": 0.0
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-zen/deepseek-v4.1-flash-free": {
+          "name": "DeepSeek V4.1 Flash Free",
+          "family": "deepseek-flash-free",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.0,
+            "output": 0.0
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-zen/flint-40b-free": {
+          "name": "Flint 40B Free",
+          "family": "flint-free",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.0,
+            "output": 0.0
+          },
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-zen/hy4-flash-free": {
+          "name": "Hy4 flash Free",
+          "family": "hy-flash-free",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.0,
+            "output": 0.0
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-zen/iceman-free": {
+          "name": "Iceman Free",
+          "family": "iceman",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.0,
+            "output": 0.0
+          },
+          "limit": {
+            "context": 262144,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-zen/mimo-v2.6-flash-free": {
+          "name": "MiMo-V2.6-Flash Free",
+          "family": "mimo-flash-free",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.0,
+            "output": 0.0
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-zen/nemotron-3.5-lightning-free": {
+          "name": "Nemotron 3.5 Lightning Free",
+          "family": "nemotron-lightning-free",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.0,
+            "output": 0.0
+          },
+          "limit": {
+            "context": 262144,
+            "output": 262144
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-zen/nemotron-3.5-super-vl-free": {
+          "name": "Nemotron 3.5 Super VL Free",
+          "family": "nemotron-super-free",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.0,
+            "output": 0.0
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-zen/seaglass-alpha-free": {
+          "name": "Seaglass Alpha Free",
+          "family": "seaglass",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.0,
+            "output": 0.0
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-zen/subq-savant-1.4-free": {
+          "name": "SubQ Savant 1.4 Free",
+          "family": "subq-savant",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.0,
+            "output": 0.0
+          },
+          "limit": {
+            "context": 4194304,
+            "output": 4194304
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "opencode-zen/tinsel-alpha-free": {
+          "name": "Tinsel Alpha Free",
+          "family": "tinsel",
+          "status": "active",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.0,
+            "output": 0.0
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 524288
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         }
       }
     },
@@ -294,87 +1158,228 @@
           "family": "minimax",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 0.3, "output": 1.2, "cache_read": 0.06 },
-          "limit": { "context": 204800, "output": 131072 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cache_read": 0.06
+          },
+          "limit": {
+            "context": 204800,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
         "opencode-go-anthropic/minimax-m2.5": {
           "name": "MiniMax M2.5",
           "family": "minimax",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 0.3, "output": 1.2, "cache_read": 0.06 },
-          "limit": { "context": 204800, "output": 65536 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cache_read": 0.06
+          },
+          "limit": {
+            "context": 204800,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
         "opencode-go-anthropic/minimax-m3": {
           "name": "MiniMax M3",
           "family": "minimax",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 0.3, "output": 1.2, "cache_read": 0.06 },
-          "limit": { "context": 262144, "output": 131072 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cache_read": 0.06
+          },
+          "limit": {
+            "context": 262144,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
         "opencode-go-anthropic/qwen3.6-plus": {
           "name": "Qwen3.6 Plus",
           "family": "qwen",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 0.5, "output": 3, "cache_read": 0.05 },
-          "limit": { "context": 262144, "output": 65536 },
-          "modalities": { "input": ["text", "image"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.5,
+            "output": 3,
+            "cache_read": 0.05
+          },
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
         "opencode-go-anthropic/qwen3.7-plus": {
           "name": "Qwen3.7 Plus",
           "family": "qwen",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 0.4, "output": 1.6, "cache_read": 0.04 },
-          "limit": { "context": 262144, "output": 65536 },
-          "modalities": { "input": ["text", "image"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.4,
+            "output": 1.6,
+            "cache_read": 0.04
+          },
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
         "opencode-go-anthropic/qwen3.5-plus": {
           "name": "Qwen3.5 Plus",
           "family": "qwen",
           "status": "active",
           "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "cost": { "input": 0.2, "output": 1.2, "cache_read": 0.02 },
-          "limit": { "context": 262144, "output": 65536 },
-          "modalities": { "input": ["text", "image"], "output": ["text"] }
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0.2,
+            "output": 1.2,
+            "cache_read": 0.02
+          },
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
         "opencode-go-anthropic/qwen3.7-max": {
           "name": "Qwen3.7 Max",
           "family": "qwen3.7-max",
           "status": "active",
           "reasoning": true,
-          "cost": { "input": 2.5, "output": 7.5, "cache_read": 0.5 },
-          "limit": { "context": 1000000, "output": 65536 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "cost": {
+            "input": 2.5,
+            "output": 7.5,
+            "cache_read": 0.5
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
         "opencode-go-anthropic/qwen3.8-max": {
           "name": "Qwen3.8 Max",
           "family": "qwen3.8-max",
           "status": "active",
           "reasoning": true,
-          "cost": { "input": 2, "output": 6, "cache_read": 0.25 },
-          "limit": { "context": 1000000, "output": 65536 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "cost": {
+            "input": 2,
+            "output": 6,
+            "cache_read": 0.25
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 65536
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
         "opencode-go-anthropic/qwen3.8-flash": {
           "name": "Qwen3.8 Flash",
           "family": "qwen3.8-flash",
           "status": "active",
           "reasoning": true,
-          "cost": { "input": 0.15, "output": 0.47, "cache_read": 0.016 },
-          "limit": { "context": 1000000, "output": 131072 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "cost": {
+            "input": 0.15,
+            "output": 0.47,
+            "cache_read": 0.016
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         }
       }
     },
@@ -390,36 +1395,93 @@
           "family": "gpt",
           "status": "active",
           "reasoning": true,
-          "cost": { "input": 0.2, "output": 1.2, "cache_read": 0.02 },
-          "limit": { "context": 272000, "output": 32768 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "cost": {
+            "input": 0.2,
+            "output": 1.2,
+            "cache_read": 0.02
+          },
+          "limit": {
+            "context": 272000,
+            "output": 32768
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
         "opencode-go-openai/grok-4.6": {
           "name": "Grok 4.6",
           "family": "grok",
           "status": "active",
           "reasoning": true,
-          "cost": { "input": 2, "output": 6, "cache_read": 0.5 },
-          "limit": { "context": 500000, "output": 500000 },
-          "modalities": { "input": ["text", "image"], "output": ["text"] }
+          "cost": {
+            "input": 2,
+            "output": 6,
+            "cache_read": 0.5
+          },
+          "limit": {
+            "context": 500000,
+            "output": 500000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
         "opencode-go-openai/muse-spark-1.2-contributor": {
           "name": "Muse Spark 1.2 Contributor",
           "family": "muse-spark",
           "status": "active",
           "reasoning": true,
-          "cost": { "input": 0.1, "output": 0.2, "cache_read": 0.002 },
-          "limit": { "context": 1048576, "output": 131072 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "cost": {
+            "input": 0.1,
+            "output": 0.2,
+            "cache_read": 0.002
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
         "opencode-go-openai/muse-spark-1.3-contributor": {
           "name": "Muse Spark 1.3 Contributor",
           "family": "muse-spark",
           "status": "active",
           "reasoning": true,
-          "cost": { "input": 0.1, "output": 0.2, "cache_read": 0.002 },
-          "limit": { "context": 1048576, "output": 131072 },
-          "modalities": { "input": ["text"], "output": ["text"] }
+          "cost": {
+            "input": 0.1,
+            "output": 0.2,
+            "cache_read": 0.002
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         }
       }
     }
