@@ -1485,5 +1485,27 @@
         }
       }
     }
+  },
+  "mcp": {
+    "servers": {
+      "rea": {
+        "type": "local",
+        "command": [
+          "mise",
+          "x",
+          "node@26.3.0",
+          "--",
+          "npx",
+          "-y",
+          "rea-agents@6.7.0",
+          "mcp"
+        ],
+        "environment": {
+          "GHIDRA_INSTALL_DIR": "/home/selu/code/miband9/tmp/ghidra_12.1.4_PUBLIC",
+          "REA_GHIDRA_STARTUP_TIMEOUT_MS": "1800000",
+          "REA_JADX_MCP_JAR": "/home/selu/code/workday-re/.cache/jadx-headless-mcp-0.7.1-all.jar"
+        }
+      }
+    }
   }
 }
